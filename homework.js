@@ -20,7 +20,6 @@ class Notification {
     readNotification() {
         this.#status = true;
     }
-    // !!!
 
     set information(message) {
         this.#information = message;
