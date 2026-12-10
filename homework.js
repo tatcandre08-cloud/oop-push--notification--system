@@ -1,12 +1,12 @@
 class Notification {
-    #destination;
+    #sender;
     #recipient;
     #information;
     #status = false;
     #time;
 
-    constructor(destination, recipient, information, time) {
-        this.#destination = destination;
+    constructor(sender, recipient, information, time) {
+        this.#sender = sender;
         this.#recipient = recipient;
         this.#information = information;
         this.#time = time;
