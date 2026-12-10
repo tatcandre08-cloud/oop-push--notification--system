@@ -106,15 +106,6 @@ class ControlNotifications {
         }
     }
 }
-
-const myNotification = new Notification("Andrew", "Arina", "hey", 10);
-myNotification.status = false;
-console.log(myNotification.status, myNotification.information);
-myEmailNotification.email = "ssssss.com";
-console.log(myEmailNotification);
-console.log(mySmsNotification);
-mySmsNotification.telefonnumber = "+32";
-console.log(mySmsNotification);
 const myPushnotification = new Pushnotification(
     12,
     "absolute",
@@ -140,3 +131,12 @@ const mySmsNotification = new SmsNotification(
     "aaaaa",
     1,
 );
+
+const myNotification = new Notification("Andrew", "Arina", "hey", 10);
+myNotification.status = false;
+console.log(myNotification.status, myNotification.information);
+myEmailNotification.email = "ssssss.com";
+console.log(myEmailNotification);
+console.log(mySmsNotification);
+mySmsNotification.telefonnumber = "+32";
+console.log(mySmsNotification);
