@@ -133,7 +133,7 @@ const mySmsNotification = new SmsNotification(
 );
 
 const myNotification = new Notification("Andrew", "Arina", "hey", 10);
-myNotification.status = false;
+myNotification.readNotification();
 console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
 console.log(myEmailNotification);
