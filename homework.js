@@ -32,8 +32,8 @@ class Notification {
 }
 class EmailNotification extends Notification {
     #email;
-    constructor(email, destination, recipient, information, time) {
-        super(destination, recipient, information, time);
+    constructor(email, sender, recipient, information, time) {
+        super(sender, recipient, information, time);
         this.#email = email;
     }
     set email(email) {
@@ -47,8 +47,8 @@ class EmailNotification extends Notification {
 }
 class SmsNotification extends Notification {
     #telefonnumber;
-    constructor(telefonnumber, destination, recipient, information, time) {
-        super(destination, recipient, information, time);
+    constructor(telefonnumber, sender, recipient, information, time) {
+        super(sender, recipient, information, time);
         this.#telefonnumber = telefonnumber;
     }
     set telefonnumber(number) {
@@ -68,12 +68,12 @@ class Pushnotification extends Notification {
         size,
         position,
         themeColor,
-        destination,
+        sender,
         recipient,
         information,
         time,
     ) {
-        super(destination, recipient, information, time);
+        super(sender, recipient, information, time);
         this.#size = size;
         this.#position = position;
         this.#themeColor = themeColor;
@@ -117,8 +117,6 @@ const myPushnotification = new Pushnotification(
 );
 const myEmailNotification = new EmailNotification(
     "aa.com",
-    2,
-    "@",
     "Andrew",
     "Arina",
     "messi",
@@ -132,7 +130,7 @@ const mySmsNotification = new SmsNotification(
     1,
 );
 
-const myNotification = new Notification("Andrew", "Arina", "hey", 10);
+const myNotification = new Notification("Andrii", "Arina", "hey", 10);
 myNotification.readNotification();
 console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
