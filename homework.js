@@ -24,10 +24,10 @@ class Notification {
     set information(message) {
         this.#information = message;
     }
-    send(recipient, destination, information) {
-        from: recipient;
-        to: destination;
-        text: information;
+    send() {
+        this.#sender;
+        this.#recipient;
+        this.#information;
     }
 }
 class EmailNotification extends Notification {
@@ -44,23 +44,24 @@ class EmailNotification extends Notification {
     get email() {
         return this.#email;
     }
+    send() {}
 }
-class SmsNotification extends Notification {
-    #telefonnumber;
-    constructor(telefonnumber, sender, recipient, information, time) {
+class SMSNotification extends Notification {
+    #phoneNumber;
+    constructor(phoneNumber, sender, recipient, information, time) {
         super(sender, recipient, information, time);
-        this.#telefonnumber = telefonnumber;
+        this.#phoneNumber = phoneNumber;
     }
     set telefonnumber(number) {
         if (number.includes("+")) {
-            this.#telefonnumber = number;
+            this.#phoneNumber = number;
         }
     }
     get telefonnumber() {
-        return this.#telefonnumber;
+        return this.#phoneNumber;
     }
 }
-class Pushnotification extends Notification {
+class PushNotification extends Notification {
     #size;
     #position;
     #themeColor;
@@ -92,21 +93,21 @@ class Pushnotification extends Notification {
         return this.#size;
     }
 }
-class ControlNotifications {
+class NotificationManager {
     send(type) {
         if (type == "email") {
             const emailNotif = new EmailNotification();
             emailNotif.send();
         } else if (type == "sms") {
-            const smsNotif = new SmsNotification();
+            const smsNotif = new SMSNotification();
             smsNotif.send();
         } else if (type == "push") {
-            const pushNotif = new Pushnotification();
+            const pushNotif = new PushNotification();
             pushNotif.send();
         }
     }
 }
-const myPushnotification = new Pushnotification(
+const myPushnotification = new PushNotification(
     12,
     "absolute",
     "Black",
@@ -122,7 +123,7 @@ const myEmailNotification = new EmailNotification(
     "messi",
     12,
 );
-const mySmsNotification = new SmsNotification(
+const mySmsNotification = new SMSNotification(
     "+49",
     "andrew",
     "valter",
