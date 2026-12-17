@@ -32,8 +32,8 @@ class Notification {
 }
 class EmailNotification extends Notification {
     #email;
-    constructor(email, sender, recipient, information, time) {
-        super(sender, recipient, information, time);
+    constructor(email, sender, information, time) {
+        super(sender, information, time);
         this.#email = email;
     }
     set email(email) {
@@ -48,8 +48,8 @@ class EmailNotification extends Notification {
 }
 class SMSNotification extends Notification {
     #phoneNumber;
-    constructor(phoneNumber, sender, recipient, information, time) {
-        super(sender, recipient, information, time);
+    constructor(phoneNumber, sender, information, time) {
+        super(sender, information, time);
         this.#phoneNumber = phoneNumber;
     }
     set telefonnumber(number) {
