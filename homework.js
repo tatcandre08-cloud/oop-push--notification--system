@@ -38,7 +38,7 @@ class EmailNotification extends Notification {
     }
     set email(email) {
         if (email.includes("@")) {
-            this.#email = email;
+            this.email = email;
         }
     }
     get email() {
@@ -54,7 +54,7 @@ class SMSNotification extends Notification {
     }
     set telefonnumber(number) {
         if (number.includes("+")) {
-            this.#phoneNumber = number;
+            this.phoneNumber = number;
         }
     }
     get telefonnumber() {
