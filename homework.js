@@ -4,7 +4,7 @@ class Notification {
     #information;
     #status = false;
     #time;
-
+    //the exact time the message was received, in hours
     constructor(sender, recipient, information, time) {
         this.#sender = sender;
         this.#recipient = recipient;
