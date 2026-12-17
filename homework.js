@@ -39,6 +39,8 @@ class EmailNotification extends Notification {
     set email(email) {
         if (email.includes("@")) {
             this.email = email;
+        } else {
+            console.log("Invalid email");
         }
     }
     get email() {
@@ -52,12 +54,14 @@ class SMSNotification extends Notification {
         super(sender, information, time);
         this.#phoneNumber = phoneNumber;
     }
-    set telefonnumber(number) {
+    set phoneNumber(number) {
         if (number.includes("+")) {
             this.phoneNumber = number;
+        } else {
+            console.log("Invalid  phonenumber");
         }
     }
-    get telefonnumber() {
+    get phoneNumber() {
         return this.#phoneNumber;
     }
 }
@@ -137,5 +141,5 @@ console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
 console.log(myEmailNotification);
 console.log(mySmsNotification);
-mySmsNotification.telefonnumber = "+32";
+mySmsNotification.phoneNumber = "+32";
 console.log(mySmsNotification);
