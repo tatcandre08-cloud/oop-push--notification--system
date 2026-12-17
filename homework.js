@@ -37,7 +37,7 @@ class EmailNotification extends Notification {
         this.#email = email;
     }
     set email(email) {
-        if (email.includes(".com")) {
+        if (email.includes("@")) {
             this.#email = email;
         }
     }
