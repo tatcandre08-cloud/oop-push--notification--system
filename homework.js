@@ -28,6 +28,12 @@ class Notification {
         this.#sender;
         this.#recipient;
         this.#information;
+        console.log(
+            "notification",
+            this.#sender,
+            this.#recipient,
+            this.#information,
+        );
     }
 }
 class EmailNotification extends Notification {
@@ -46,7 +52,10 @@ class EmailNotification extends Notification {
     get email() {
         return this.#email;
     }
-    send() {}
+    send() {
+        this.#email;
+        console.log("emailNotification", this.#email);
+    }
 }
 class SMSNotification extends Notification {
     #phoneNumber;
@@ -63,6 +72,10 @@ class SMSNotification extends Notification {
     }
     get phoneNumber() {
         return this.#phoneNumber;
+    }
+    send() {
+        this.#phoneNumber;
+        console.log("sms", this.#phoneNumber);
     }
 }
 class PushNotification extends Notification {
@@ -97,6 +110,9 @@ class PushNotification extends Notification {
     }
     get size() {
         return this.#size;
+    }
+    send() {
+        console.log(this.#size, this.#position, "pushNotification");
     }
 }
 class NotificationManager {
