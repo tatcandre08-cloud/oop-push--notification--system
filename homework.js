@@ -86,11 +86,13 @@ class PushNotification extends Notification {
     get themeColor() {
         return this.#themeColor;
     }
-    set themeColor(night) {
-        if (night) {
+    set themeColor(color) {
+        if (color === "black") {
             this.#themeColor = "black";
-        } else {
+        } else if (color === "white") {
             this.#themeColor = "white";
+        } else {
+            console.log("it is not possible to set a different theme");
         }
     }
     get size() {
