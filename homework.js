@@ -25,14 +25,10 @@ class Notification {
         this.#information = message;
     }
     send() {
-        this.#sender;
-        this.#recipient;
-        this.#information;
         console.log(
-            "notification",
-            this.#sender,
+            "notification to",
+
             this.#recipient,
-            this.#information,
         );
     }
 }
@@ -53,8 +49,7 @@ class EmailNotification extends Notification {
         return this.#email;
     }
     send() {
-        this.#email;
-        console.log("emailNotification", this.#email);
+        console.log("emailNotification to", this.#email);
     }
 }
 class SMSNotification extends Notification {
@@ -65,7 +60,7 @@ class SMSNotification extends Notification {
     }
     set phoneNumber(number) {
         if (number.includes("+")) {
-            this.phoneNumber = number;
+            this._phoneNumber = number;
         } else {
             console.log("Invalid  phonenumber");
         }
@@ -74,8 +69,7 @@ class SMSNotification extends Notification {
         return this.#phoneNumber;
     }
     send() {
-        this.#phoneNumber;
-        console.log("sms", this.#phoneNumber);
+        console.log("sms to", this.#phoneNumber);
     }
 }
 class PushNotification extends Notification {
@@ -161,3 +155,4 @@ console.log(myEmailNotification);
 console.log(mySmsNotification);
 mySmsNotification.phoneNumber = "+32";
 console.log(mySmsNotification);
+mySmsNotification.send();
