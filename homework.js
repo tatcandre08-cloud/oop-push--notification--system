@@ -4,7 +4,7 @@ class Notification {
     #information;
     #status = false;
     #time;
-
+    //the exact time the message was received, in hours
     constructor(sender, recipient, information, time) {
         this.#sender = sender;
         this.#recipient = recipient;
@@ -24,43 +24,55 @@ class Notification {
     set information(message) {
         this.#information = message;
     }
-    send(recipient, destination, information) {
-        from: recipient;
-        to: destination;
-        text: information;
+    send() {
+        console.log(
+            "notification to",
+
+            this.#recipient,
+        );
     }
 }
 class EmailNotification extends Notification {
     #email;
-    constructor(email, destination, recipient, information, time) {
-        super(destination, recipient, information, time);
+    constructor(email, sender, information, time) {
+        super(sender, information, time);
         this.#email = email;
     }
     set email(email) {
-        if (email.includes(".com")) {
-            this.#email = email;
+        if (email.includes("@")) {
+            this.email = email;
+        } else {
+            console.log("Invalid email");
         }
     }
     get email() {
         return this.#email;
     }
-}
-class SmsNotification extends Notification {
-    #telefonnumber;
-    constructor(telefonnumber, destination, recipient, information, time) {
-        super(destination, recipient, information, time);
-        this.#telefonnumber = telefonnumber;
+    send() {
+        console.log("emailNotification to", this.#email);
     }
-    set telefonnumber(number) {
+}
+class SMSNotification extends Notification {
+    #phoneNumber;
+    constructor(phoneNumber, sender, information, time) {
+        super(sender, information, time);
+        this.#phoneNumber = phoneNumber;
+    }
+    set phoneNumber(number) {
         if (number.includes("+")) {
-            this.#telefonnumber = number;
+            this._phoneNumber = number;
+        } else {
+            console.log("Invalid  phonenumber");
         }
     }
-    get telefonnumber() {
-        return this.#telefonnumber;
+    get phoneNumber() {
+        return this.#phoneNumber;
+    }
+    send() {
+        console.log("sms to", this.#phoneNumber);
     }
 }
-class Pushnotification extends Notification {
+class PushNotification extends Notification {
     #size;
     #position;
     #themeColor;
@@ -68,12 +80,12 @@ class Pushnotification extends Notification {
         size,
         position,
         themeColor,
-        destination,
+        sender,
         recipient,
         information,
         time,
     ) {
-        super(destination, recipient, information, time);
+        super(sender, recipient, information, time);
         this.#size = size;
         this.#position = position;
         this.#themeColor = themeColor;
@@ -81,32 +93,37 @@ class Pushnotification extends Notification {
     get themeColor() {
         return this.#themeColor;
     }
-    set themeColor(night) {
-        if (night) {
+    set themeColor(color) {
+        if (color === "black") {
             this.#themeColor = "black";
-        } else {
+        } else if (color === "white") {
             this.#themeColor = "white";
+        } else {
+            console.log("it is not possible to set a different theme");
         }
     }
     get size() {
         return this.#size;
     }
+    send() {
+        console.log(this.#size, this.#position, "pushNotification");
+    }
 }
-class ControlNotifications {
+class NotificationManager {
     send(type) {
         if (type == "email") {
             const emailNotif = new EmailNotification();
             emailNotif.send();
         } else if (type == "sms") {
-            const smsNotif = new SmsNotification();
+            const smsNotif = new SMSNotification();
             smsNotif.send();
         } else if (type == "push") {
-            const pushNotif = new Pushnotification();
+            const pushNotif = new PushNotification();
             pushNotif.send();
         }
     }
 }
-const myPushnotification = new Pushnotification(
+const myPushnotification = new PushNotification(
     12,
     "absolute",
     "Black",
@@ -117,14 +134,12 @@ const myPushnotification = new Pushnotification(
 );
 const myEmailNotification = new EmailNotification(
     "aa.com",
-    2,
-    "@",
     "Andrew",
     "Arina",
     "messi",
     12,
 );
-const mySmsNotification = new SmsNotification(
+const mySmsNotification = new SMSNotification(
     "+49",
     "andrew",
     "valter",
@@ -132,11 +147,12 @@ const mySmsNotification = new SmsNotification(
     1,
 );
 
-const myNotification = new Notification("Andrew", "Arina", "hey", 10);
+const myNotification = new Notification("Andrii", "Arina", "hey", 10);
 myNotification.readNotification();
 console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
 console.log(myEmailNotification);
 console.log(mySmsNotification);
-mySmsNotification.telefonnumber = "+32";
+mySmsNotification.phoneNumber = "+32";
 console.log(mySmsNotification);
+mySmsNotification.send();

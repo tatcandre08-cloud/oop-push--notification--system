@@ -1,9 +1,9 @@
 # oop-push--notification--system
 
-a practical exercise in inheritance and encapsulation
-A notification system for an application that supports Email, SMS, and push notifications. The system is built using object-oriented programming (OOP) principles and is designed to allow for the addition of new notification types.
+A practical exercise on inheritance and encapsulation.
+An application notification system that supports sending messages via email, SMS, and push notifications. The system is built using object-oriented programming (OOP) principles and is designed to allow for the easy addition of new notification types.
 
 A base class, `Notification`, has been created, along with its subclasses: `EmailNotification`, `SMSNotification`, and `PushNotification`.
-Each includes a `send()` method.
-The system also provides a way to retrieve the delivery status.
-A class for managing notifications has been implemented, which includes methods for getting and setting the notification content.
+Each of these implements a `send()` method.
+The system also provides a way to retrieve information regarding the delivery status.
+A class for managing notifications has been implemented; each subclass overrides the `send()` method and utilizes its own specific fields to handle the message-sending process.
