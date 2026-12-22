@@ -17,9 +17,6 @@ class Notification {
     get status() {
         return this.#status;
     }
-    readNotification() {
-        this.#status = true;
-    }
 
     set information(message) {
         this.#information = message;
@@ -29,13 +26,14 @@ class Notification {
             "notification to",
 
             this.#recipient,
+            (this.#status = true),
         );
     }
 }
 class EmailNotification extends Notification {
     #email;
     constructor(email, sender, information, time) {
-        super(sender, information, time);
+        super(sender, information, time, status);
         this.#email = email;
     }
     set email(email) {
@@ -156,3 +154,4 @@ console.log(mySmsNotification);
 mySmsNotification.phoneNumber = "+32";
 console.log(mySmsNotification);
 mySmsNotification.send();
+console.log(mySmsNotification.status);
