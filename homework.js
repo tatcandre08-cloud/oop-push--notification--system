@@ -146,7 +146,6 @@ const mySmsNotification = new SMSNotification(
 );
 
 const myNotification = new Notification("Andrii", "Arina", "hey", 10);
-myNotification.readNotification();
 console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
 console.log(myEmailNotification);
