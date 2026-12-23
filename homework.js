@@ -17,6 +17,9 @@ class Notification {
     get status() {
         return this.#status;
     }
+    changeStatus() {
+        this.#status = true;
+    }
 
     set information(message) {
         this.#information = message;
@@ -26,8 +29,8 @@ class Notification {
             "notification to",
 
             this.#recipient,
-            (this.#status = true),
         );
+        this.changeStatus();
     }
 }
 class EmailNotification extends Notification {
@@ -48,6 +51,7 @@ class EmailNotification extends Notification {
     }
     send() {
         console.log("emailNotification to", this.#email);
+        this.changeStatus();
     }
 }
 class SMSNotification extends Notification {
@@ -68,6 +72,7 @@ class SMSNotification extends Notification {
     }
     send() {
         console.log("sms to", this.#phoneNumber);
+        this.changeStatus();
     }
 }
 class PushNotification extends Notification {
@@ -105,6 +110,7 @@ class PushNotification extends Notification {
     }
     send() {
         console.log(this.#size, this.#position, "pushNotification");
+        this.changeStatus();
     }
 }
 class NotificationManager {
@@ -121,36 +127,34 @@ class NotificationManager {
         }
     }
 }
-const myPushnotification = new PushNotification(
-    12,
-    "absolute",
-    "Black",
-    "A",
-    "R",
-    "ssss",
-    23,
-);
-const myEmailNotification = new EmailNotification(
-    "aa.com",
-    "Andrew",
-    "Arina",
-    "messi",
-    12,
-);
-const mySmsNotification = new SMSNotification(
-    "+49",
-    "andrew",
-    "valter",
-    "aaaaa",
-    1,
-);
 
 const myNotification = new Notification("Andrii", "Arina", "hey", 10);
+const mySmsNotification = new SMSNotification("+3800099", "walter", "hey", 19);
+const myEmailNotification = new EmailNotification(
+    "aa@gmail.com",
+    "Tania",
+    "ay",
+    23,
+);
+const myPushNotification = new PushNotification(
+    12,
+    "absolute",
+    "white",
+    "Metro",
+    "Sergey",
+    "discount for bread",
+    12,
+);
 console.log(myNotification.status, myNotification.information);
 myEmailNotification.email = "ssssss.com";
-console.log(myEmailNotification);
+myEmailNotification.send();
+console.log(myEmailNotification, myEmailNotification.status);
 console.log(mySmsNotification);
 mySmsNotification.phoneNumber = "+32";
 console.log(mySmsNotification);
 mySmsNotification.send();
+
 console.log(mySmsNotification.status);
+console.log(myPushNotification, myPushNotification.status);
+myPushNotification.send();
+console.log(myPushNotification.status);
